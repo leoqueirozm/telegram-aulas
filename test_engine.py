@@ -131,7 +131,7 @@ class QueueTests(unittest.IsolatedAsyncioTestCase):
         self.engine.command(self.chat_id, 'scan')
         await self.wait_until(lambda: len(self.items()) == 3 and self.items()[0]['retry_at'] > 0)
         queued = self.items()[0]
-        self.assertEqual((queued['kind'], queued['status'], queued['attempts']), ('file', 'queued', 0))
+        self.assertEqual((queued['kind'], queued['status'], queued['attempts']), ('archive', 'queued', 0))
         self.assertAlmostEqual(self.engine.cooldown, queued['retry_at'])
         self.engine.cooldown = 0
         self.engine.catalog.update(queued, 'queued', 0)

@@ -5,3 +5,12 @@ __pycache__/
 *.session*
 *.sqlite3*
 *.part
+*.dpapi*
+*.bak-v*
+.build/
+build/
+dist/
+*.spec
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
